@@ -16,5 +16,5 @@ Phase 4.2: Patient Mobile App & Housekeeping Portals
 </task>
 
 ## Success Criteria
-- [ ] Patients can successfully post a new request payload directly to SQLite.
-- [ ] Housekeeping list accurately isolates only dirty / infected wheelchairs.
+- [x] Patients can successfully post a new request payload directly to SQLite.
+- [x] Housekeeping list accurately isolates only dirty / infected wheelchairs.
