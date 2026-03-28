@@ -33,3 +33,9 @@ def get_analytics(db: Session = Depends(get_db)):
             "condemned": condemned
         }
     }
+
+from Backend.ai.demand_forecast import predict_demand
+
+@router.get("/demand-forecast")
+def get_demand_forecast(zone: ZoneID, hours: int = 12):
+    return predict_demand(zone, hours)

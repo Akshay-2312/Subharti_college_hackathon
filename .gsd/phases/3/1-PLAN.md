@@ -45,6 +45,6 @@ Integrate Facebook Prophet for time-series forecasting to predict wheelchair dem
 </task>
 
 ## Success Criteria
-- [ ] Prophet pip package installs successfully
-- [ ] Synthetic data accurately represents hospital patterns
-- [ ] /analytics/demand-forecast endpoint returns valid predictions
+- [x] Prophet pip package installs successfully
+- [x] Synthetic data accurately represents hospital patterns
+- [x] /analytics/demand-forecast endpoint returns valid predictions

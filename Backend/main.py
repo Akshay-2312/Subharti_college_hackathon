@@ -65,8 +65,13 @@ async def broadcast_wheelchairs():
         finally:
             db.close()
 
+from Backend.ai.demand_forecast import initialize_models
+
 @app.on_event("startup")
 async def startup_event():
+    # Initialize ML models in the background
+    asyncio.create_task(asyncio.to_thread(initialize_models))
+    # Start WebSocket broadcaster
     asyncio.create_task(broadcast_wheelchairs())
 
 @app.get("/")
