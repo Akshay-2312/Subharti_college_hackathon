@@ -32,5 +32,5 @@ Train a Logistic Regression model to predict the probability of wheelchair failu
 </task>
 
 ## Success Criteria
-- [ ] Logistic Model evaluates multi-variate factors
-- [ ] High-risk wheelchairs are automatically assigned `MAINTENANCE` status constraint
+- [x] Logistic Model evaluates multi-variate factors
+- [x] High-risk wheelchairs are automatically assigned `MAINTENANCE` status constraint
