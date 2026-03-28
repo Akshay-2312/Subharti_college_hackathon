@@ -15,6 +15,6 @@ Phase 4.1: React Frontend Foundations & Global State
 </task>
 
 ## Success Criteria
-- [ ] Tailwind processes correctly without console errors
-- [ ] WebSocket connections correctly ping payload updates into a global hook
-- [ ] Initial routes successfully navigate to blank placeholder pages
+- [x] Tailwind processes correctly without console errors
+- [x] WebSocket connections correctly ping payload updates into a global hook
+- [x] Initial routes successfully navigate to blank placeholder pages
