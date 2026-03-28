@@ -66,13 +66,30 @@ async def broadcast_wheelchairs():
             db.close()
 
 from Backend.ai.demand_forecast import initialize_models
+from Backend.ai.anomaly_detection import train_anomaly_model, sweep_anomalies
+
+async def anomaly_sweep_task():
+    """Background task to run IsolationForest sweeps constantly looking for lost wheelchairs."""
+    while True:
+        await asyncio.sleep(20)  # Sweep every 20s
+        db = SessionLocal()
+        try:
+            sweep_anomalies(db)
+        except Exception as e:
+            print(f"Anomaly sweep error: {e}")
+        finally:
+            db.close()
 
 @app.on_event("startup")
 async def startup_event():
     # Initialize ML models in the background
     asyncio.create_task(asyncio.to_thread(initialize_models))
+    asyncio.create_task(asyncio.to_thread(train_anomaly_model))
+    
     # Start WebSocket broadcaster
     asyncio.create_task(broadcast_wheelchairs())
+    # Start ML sweeping task
+    asyncio.create_task(anomaly_sweep_task())
 
 @app.get("/")
 async def root():

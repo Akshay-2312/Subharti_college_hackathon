@@ -32,5 +32,5 @@ Train an Isolation Forest model on historical beacon telemetry to actively flag 
 </task>
 
 ## Success Criteria
-- [ ] `IsolationForest` trained on load
-- [ ] System automatically shifts lost wheelchairs to `IDLE_LOST`
+- [x] `IsolationForest` trained on load
+- [x] System automatically shifts lost wheelchairs to `IDLE_LOST`
