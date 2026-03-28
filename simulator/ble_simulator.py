@@ -55,44 +55,59 @@ def signal_handler(sig, frame):
 signal.signal(signal.SIGINT, signal_handler)
 
 
-# ── Simulator thread: emits beacon data ─────────────────────────────────────
-def simulate_beacons():
-    """Periodically update and emit beacon data for a random subset of the fleet."""
-    tick = 0
-    while not shutdown_event.is_set():
-        tick += 1
-        # Each tick, simulate ~20 wheelchairs sending beacon updates
-        sample_size = min(20, len(fleet))
-        sample = random.sample(fleet, sample_size)
-
-        print(f"\n── Beacon Tick {tick} ({time.strftime('%H:%M:%S')}) ──")
-        for wc in sample:
-            # Simulate small RSSI fluctuation
-            wc["rssi"] = max(-95, min(-25, wc["rssi"] + random.randint(-5, 5)))
-
-            # Small chance of status change
-            if random.random() < 0.05:
-                wc["status"] = random.choices(STATUSES, weights=STATUS_WEIGHTS, k=1)[0]
-
-            payload = {
-                "wheelchair_id": wc["wheelchair_id"],
-                "zone": wc["zone"],
-                "rssi": wc["rssi"],
-                "status": wc["status"],
-                "timestamp": time.time(),
-            }
-            print(f"  📡 {json.dumps(payload)}")
-
-        shutdown_event.wait(timeout=3)
-
+import argparse
+import urllib.request
+import urllib.error
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="WheelTrack BLE Simulator")
+    parser.add_argument("--dry-run", action="store_true", help="Print only, do not POST to backend")
+    args = parser.parse_args()
+
     print("[START] WheelTrack BLE Simulator — AIIMS Delhi")
     print(f"[INFO]  Emitting beacon data every 3 seconds for {len(fleet)} wheelchairs")
+    if args.dry_run:
+        print("[INFO]  Running in DRY RUN mode (no POSTs)")
     print("[INFO]  Press Ctrl+C to stop\n")
 
-    beacon_thread = threading.Thread(target=simulate_beacons, daemon=True)
+    def simulate_beacons_with_post():
+        """Periodically update and emit beacon data for a random subset of the fleet."""
+        tick = 0
+        while not shutdown_event.is_set():
+            tick += 1
+            sample_size = min(20, len(fleet))
+            sample = random.sample(fleet, sample_size)
+
+            print(f"\n── Beacon Tick {tick} ({time.strftime('%H:%M:%S')}) ──")
+            for wc in sample:
+                wc["rssi"] = max(-95, min(-25, wc["rssi"] + random.randint(-5, 5)))
+                if random.random() < 0.05:
+                    wc["status"] = random.choices(STATUSES, weights=STATUS_WEIGHTS, k=1)[0]
+
+                payload = {
+                    "wheelchair_id": wc["wheelchair_id"],
+                    "zone": wc["zone"],
+                    "rssi": wc["rssi"],
+                    "status": wc["status"],
+                    "timestamp": time.time(),
+                }
+                print(f"  📡 {json.dumps(payload)}")
+                
+                if not args.dry_run:
+                    try:
+                        req = urllib.request.Request(
+                            "http://127.0.0.1:8000/beacon/update",
+                            data=json.dumps(payload).encode("utf-8"),
+                            headers={"Content-Type": "application/json"}
+                        )
+                        urllib.request.urlopen(req, timeout=1)
+                    except Exception as e:
+                        print(f"  ❌ Failed to POST: {e}")
+
+            shutdown_event.wait(timeout=3)
+
+    beacon_thread = threading.Thread(target=simulate_beacons_with_post, daemon=True)
     beacon_thread.start()
 
     # Keep main thread alive until shutdown
@@ -103,3 +118,4 @@ if __name__ == "__main__":
         shutdown_event.set()
 
     print("[DONE] Simulator stopped.")
+

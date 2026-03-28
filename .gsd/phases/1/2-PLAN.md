@@ -45,5 +45,5 @@ Establish the foundational SQLite database tables and seed it with 450 simulated
 </task>
 
 ## Success Criteria
-- [ ] SQLite database is structured
-- [ ] 450 Wheelchairs seeded with accurate locations
+- [x] SQLite database is structured
+- [x] 450 Wheelchairs seeded with accurate locations

@@ -44,6 +44,6 @@ Set up the mono-repo with FastAPI + React/Vite, and create the baseline BLE beac
 </task>
 
 ## Success Criteria
-- [ ] Backend repo set up and start-able
-- [ ] Frontend React/Vite boilerplate ready
-- [ ] Python simulator module running with dummy output
+- [x] Backend repo set up and start-able
+- [x] Frontend React/Vite boilerplate ready
+- [x] Python simulator module running with dummy output
