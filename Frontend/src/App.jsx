@@ -6,24 +6,25 @@ import './index.css';
 
 import PatientPortal from './pages/PatientPortal';
 import HousekeepingPortal from './pages/HousekeepingPortal';
+import StaffMap from './pages/StaffMap';
+import AdminView from './pages/AdminView';
 
-// Still Placeholder Pages (To be built in Phase 4.3)
+// Still Placeholder Pages
 const LandingPage = () => (
-  <div className="flex-1 flex flex-col items-center justify-center min-h-screen text-center px-4 ml-20 md:ml-64">
-    <div className="glass-card p-12 max-w-2xl w-full">
+  <div className="flex-1 flex flex-col items-center justify-center min-h-screen text-center px-4 ml-20 md:ml-64 relative overflow-hidden">
+    <div className="absolute top-1/2 left-1/2 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 -z-10 pointer-events-none" />
+    <div className="glass-card p-12 max-w-2xl w-full border-blue-500/20">
       <h1 className="text-5xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Welcome to WheelTrack AIIMS</h1>
       <p className="text-slate-300 text-lg mb-8">Role-based Portals for the 24-Hour Hackathon Demo</p>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <a href="/patient" className="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 transition font-bold text-blue-400">Patient</a>
-        <a href="/staff" className="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 transition font-bold text-indigo-400">Staff Map</a>
-        <a href="/housekeeping" className="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 transition font-bold text-emerald-400">Sanitation</a>
-        <a href="/admin" className="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 transition font-bold text-red-400">Admin</a>
+        <a href="/patient" className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 hover:bg-slate-700 hover:border-blue-500 transition font-bold text-blue-400">Patient Form</a>
+        <a href="/staff" className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 hover:bg-slate-700 hover:border-indigo-500 transition font-bold text-indigo-400">Staff Map</a>
+        <a href="/housekeeping" className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 hover:bg-slate-700 hover:border-emerald-500 transition font-bold text-emerald-400">Sanitation</a>
+        <a href="/admin" className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 hover:bg-slate-700 hover:border-red-500 transition font-bold text-red-500">Admin Pulse</a>
       </div>
     </div>
   </div>
 );
-const StaffMap = () => <div className="ml-20 md:ml-64 p-8"><h1 className="text-3xl text-white">Live Staff Map Dashboard</h1></div>;
-const AdminView = () => <div className="ml-20 md:ml-64 p-8"><h1 className="text-3xl text-white">AI Administrator Console</h1></div>;
 
 function App() {
   return (
