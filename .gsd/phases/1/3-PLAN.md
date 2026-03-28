@@ -29,4 +29,4 @@ Create a visual SVG representation of the AIIMS Delhi Campus layout covering the
 </task>
 
 ## Success Criteria
-- [ ] Map file exists and clearly delineates the required AIIMS blocks.
+- [x] Map file exists and clearly delineates the required AIIMS blocks.
